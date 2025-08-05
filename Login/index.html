@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio de Sesión</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    
+    <!-- Fondo de video -->
+    <video id="video-fondo" loop playsinline>
+      <source src="background.mp4" type="video/mp4" />
+      Tu navegador no soporta el video.
+    </video>
+
+    <!-- Contenedor principal -->
+    <div class="contenedor-login">
+      <div class="icono-usuario"></div>
+      <h2>Bienvenido</h2>
+
+      <!-- FORMULARIO DE INICIO DE SESIÓN -->
+      <form class="formulario formulario-login active">
+        <input type="text" placeholder="Usuario" required />
+        <input type="password" placeholder="Contraseña" required />
+        <button type="submit">Iniciar Sesión</button>
+        <p class="registro">
+          ¿No tienes cuenta? <a href="#" id="mostrar-registro">Regístrate</a>
+        </p>
+      </form>
+
+      <!-- FORMULARIO DE REGISTRO -->
+      <form class="formulario formulario-registro">
+        <input type="text" placeholder="Nuevo usuario" required />
+        <input type="email" placeholder="Correo electrónico" required />
+        <input type="password" placeholder="Contraseña" required />
+        <button type="submit">Registrarse</button>
+        <p class="registro">
+          ¿Ya tienes cuenta? <a href="#" id="mostrar-login">Iniciar sesión</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // Cambiar entre formularios
+      const loginForm = document.querySelector(".formulario-login");
+      const registerForm = document.querySelector(".formulario-registro");
+      const btnMostrarRegistro = document.getElementById("mostrar-registro");
+      const btnMostrarLogin = document.getElementById("mostrar-login");
+
+      btnMostrarRegistro.addEventListener("click", (e) => {
+        e.preventDefault();
+        loginForm.classList.remove("active");
+        registerForm.classList.add("active");
+      });
+
+      btnMostrarLogin.addEventListener("click", (e) => {
+        e.preventDefault();
+        registerForm.classList.remove("active");
+        loginForm.classList.add("active");
+      });
+
+      // Reproducir video con sonido tras la primera interacción
+      const video = document.getElementById("video-fondo");
+
+      const iniciarVideoConSonido = () => {
+        video.muted = false;
+        video.play().catch((error) => {
+          console.log("Error al reproducir el video:", error);
+        });
+        document.removeEventListener("click", iniciarVideoConSonido);
+      };
+
+      document.addEventListener("click", iniciarVideoConSonido);
+    </script>
+  </body>
+</html>

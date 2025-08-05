@@ -1,0 +1,105 @@
+/* Fuente y configuración general */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* Video de fondo */
+#video-fondo {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6);
+}
+
+/* Contenedor del login */
+.contenedor-login {
+  background: rgba(7, 7, 7, 0.1);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 15px;
+  padding: 40px;
+  max-width: 350px;
+  margin: 100px auto;
+  text-align: center;
+  color: rgb(20, 20, 20);
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+.contenedor-login:hover {
+  transform: scale(1.02);
+}
+
+/* Icono de usuario */
+.icono-usuario {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  background: url('https://cdn-icons-png.flaticon.com/512/149/149071.png') no-repeat center;
+  background-size: cover;
+  border-radius: 50%;
+  transition: transform 0.3s, background-image 0.3s ease-in-out;
+}
+
+.icono-usuario:hover {
+  transform: rotate(360deg);
+  background-image: url('https://cdn-icons-png.flaticon.com/512/847/847969.png');
+}
+
+/* Formulario */
+.formulario input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(5, 5, 5, 0.2);
+  color: rgb(14, 13, 13);
+  outline: none;
+  transition: background 0.2s;
+}
+
+.formulario input:focus {
+  background: rgba(255,255,255,0.3);
+}
+
+.formulario button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #00c3ff;
+  color: rgb(19, 18, 18);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.formulario button:hover {
+  background-color: #00a1cc;
+}
+
+.registro {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.registro a {
+  color: #fffafa;
+  font-weight: bold;
+  text-decoration: underline;
+}
+.formulario {
+  display: none;
+}
+
+.formulario.active {
+  display: block;
+}
